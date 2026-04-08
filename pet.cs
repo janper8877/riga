@@ -69,7 +69,7 @@ public class Pet : MonoBehaviour
             if (hunger < 20) health = Mathf.Max(0, health - 1);
             ClampStats();
             UpdateUI();
-            // Sprite aktualizujemy tylko gdy nie ma override'u
+            
             if (activeOverride == SpriteOverride.None)
                 RefreshSprite();
         }
@@ -82,7 +82,7 @@ public class Pet : MonoBehaviour
         }
     }
 
-    // --- Akcje gracza ---
+    //  Akcje gracza 
 
     public void Feed()
     {
@@ -123,9 +123,7 @@ public class Pet : MonoBehaviour
         StartCoroutine(ShowOverrideSprite(playSprite, SpriteOverride.Play, 1.0f));
     }
 
-    // --- Sprite i stan ---
-
-    // Główna logika: jaki sprite powinien być teraz
+    // Sprite i stan 
     void RefreshSprite()
     {
         if (petImage == null) return;
@@ -163,7 +161,7 @@ public class Pet : MonoBehaviour
         _ => coffinSprite,
     };
 
-    // Tymczasowy sprite z priorytetem – wyższy priorytet wygrywa
+    // Tymczasowy sprite z priorytetem –wyższy priorytet wygrywa
     IEnumerator ShowOverrideSprite(Sprite sprite, SpriteOverride priority, float duration)
     {
         if (priority < activeOverride) yield break; // coś ważniejszego już gra
@@ -180,7 +178,7 @@ public class Pet : MonoBehaviour
         }
     }
 
-    // --- Losowe zdarzenia ---
+    // Losowe zdarzenia
 
     IEnumerator RandomEventRoutine()
     {
@@ -195,13 +193,13 @@ public class Pet : MonoBehaviour
         yield return new WaitForSeconds(3f);
 
         speechText.text = "";
-        // Wróć do właściwego sprite'a (uwzględniając override)
+        // Wróć do właściwego sprite
         if (activeOverride == SpriteOverride.None)
             RefreshSprite();
-        // jeśli override aktywny – zostaje, on sam się wyczyści
+        // jeśli override aktywny
     }
 
-    // --- UI ---
+    // UI
 
     void UpdateUI()
     {
@@ -216,7 +214,7 @@ public class Pet : MonoBehaviour
         health = Mathf.Clamp(health, 0, 100);
     }
 
-    // --- Audio ---
+    //Audio
 
     public void PlaySound(AudioClip clip)
     {
@@ -235,7 +233,7 @@ public class Pet : MonoBehaviour
 
     void StopSound() => audioSource.Stop();
 
-    // --- Animacje ---
+    //Animacje
 
     public void ShakePet(float duration = 0.3f, float strength = 5f)
     {
